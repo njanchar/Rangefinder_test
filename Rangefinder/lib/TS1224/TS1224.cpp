@@ -30,6 +30,38 @@ static void start_measurement(void)
     Serial.write(&(msg.msgType),9);
 }
 
+static void setting_parameters(void)
+{
+    settingParameters msg;
+
+    msg.msgType = 0xFA;
+    msg.msgCode = 0x06;
+    msg.brdId = 0x00;
+    msg.payloadLen = 0x04;
+    msg.type[0] = 0x00; // parameter type, refer to table 5-6 on manual
+    msg.type[1] = 0x00;
+    msg.value[0] = 0x00; // depends on parameter type, refer to table 5-6 on manual
+    msg.value[1] = 0x00;
+    msg.crc = 0x00; // ADJUST
+
+    Serial.write(&(msg.msgType),9);
+}
+
+static void read_parameters_request(void)
+{
+    readParametersRequest msg;
+
+    msg.msgType = 0xFA;
+    msg.msgCode = 0x01;
+    msg.brdId = 0x00;
+    msg.payloadLen = 0x02;
+    msg.type[0] = 0x00; // parameter type, refer to table 5-6 on manual
+    msg.type[1] = 0x00;
+    msg.crc = 0x00; // ADJUST
+
+    Serial.write(&(msg.msgType),7);
+}
+
 static uint8_t get_crc()
 {
     // In progress
