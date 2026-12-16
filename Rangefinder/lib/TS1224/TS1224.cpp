@@ -27,6 +27,7 @@ static void start_measurement(void)
     msg.meaTimes[1] = 0x00;
     msg.crc = 0x00; // ADJUST
 
+    Serial.write(&(msg.msgType),9);
 }
 
 static uint8_t get_crc()
